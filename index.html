@@ -17,6 +17,7 @@
             --severe: #fd7e14;
             --dead: #dc3545;
             --attr-color: #4dd0e1; 
+            --map-border: #888;
         }
 
         body {
@@ -31,11 +32,13 @@
 
         h1, h2, h3 { color: #fff; margin-top: 0; }
 
+        /* AUMENTO DA TELA PRINCIPAL E FONTES PARA PROJETOR */
         .container {
-            max-width: 900px;
+            max-width: 1100px; /* Alargado para caber o texto maior */
+            font-size: 18px; /* Fonte base aumentada */
             margin: 0 auto;
             background-color: var(--panel-bg);
-            padding: 20px;
+            padding: 30px; /* Mais respiro */
             border-radius: 8px;
             box-shadow: 0 8px 32px rgba(0,0,0,0.6);
             border-top: 5px solid var(--primary-color);
@@ -46,29 +49,32 @@
             background-color: var(--primary-color);
             color: white;
             border: none;
-            padding: 10px 15px;
+            padding: 12px 18px;
             border-radius: 4px;
             cursor: pointer;
             font-weight: bold;
+            font-size: 1em;
             transition: background 0.3s;
         }
 
         button:hover { background-color: var(--secondary-color); }
+        button:disabled { opacity: 0.5; cursor: not-allowed; }
 
         input, select, textarea {
             background-color: #2b2b2b;
             color: white;
             border: 1px solid var(--border-color);
-            padding: 8px;
+            padding: 10px;
             border-radius: 4px;
             margin: 5px 0;
             font-family: inherit;
+            font-size: 1em;
         }
 
         .save-load-section {
             background-color: rgba(26, 36, 47, 0.8);
             border: 1px solid #2c3e50;
-            padding: 15px;
+            padding: 20px;
             border-radius: 6px;
             margin-bottom: 25px;
         }
@@ -78,134 +84,180 @@
         /* Setup */
         .team-setup {
             border: 1px solid var(--border-color);
-            padding: 15px;
-            margin-bottom: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
             border-radius: 6px;
             background-color: rgba(36, 36, 36, 0.8);
         }
 
         .member-setup {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            align-items: center;
-            margin-top: 10px;
-            padding-left: 15px;
-            border-left: 2px solid var(--border-color);
-            padding-bottom: 15px;
-            border-bottom: 1px dashed #444;
+            display: flex; flex-wrap: wrap; gap: 12px; align-items: center;
+            margin-top: 15px; padding-left: 15px; border-left: 3px solid var(--border-color);
+            padding-bottom: 15px; border-bottom: 1px dashed #444;
         }
         
         .member-setup:last-child { border-bottom: none; padding-bottom: 0; }
-
-        .attributes-setup label {
-            display: inline-flex; align-items: center; gap: 5px; color: #aaa;
-        }
-
-        .config-header {
-            display: flex; gap: 20px; margin-bottom: 20px; padding-bottom: 20px;
-            border-bottom: 1px solid var(--border-color);
-        }
+        .attributes-setup label { display: inline-flex; align-items: center; gap: 5px; color: #aaa; }
+        .config-header { display: flex; gap: 20px; margin-bottom: 20px; padding-bottom: 20px; border-bottom: 1px solid var(--border-color); }
 
         /* Gerenciamento */
         .status-bar {
             display: flex; justify-content: space-between; align-items: center;
-            background-color: rgba(26, 26, 26, 0.8);
-            padding: 15px; border-radius: 6px;
-            border: 1px solid var(--primary-color);
-            margin-bottom: 20px; font-size: 1.1em;
+            background-color: rgba(26, 26, 26, 0.8); padding: 20px; border-radius: 6px;
+            border: 1px solid var(--primary-color); margin-bottom: 20px; font-size: 1.2em;
         }
 
         .team-card {
-            border: 1px solid var(--border-color);
-            margin-bottom: 15px; border-radius: 6px; overflow: hidden;
-            border: 1px solid var(--secondary-color);
-            background-color: rgba(36, 36, 36, 0.8);
+            border: 1px solid var(--border-color); margin-bottom: 20px; border-radius: 6px; overflow: hidden;
+            border: 1px solid var(--secondary-color); background-color: rgba(36, 36, 36, 0.8);
         }
-
         .team-card-header {
-            background-color: rgba(43, 43, 43, 0.9);
-            padding: 10px 15px; font-weight: bold; font-size: 1.1em;
+            background-color: rgba(43, 43, 43, 0.9); padding: 15px 20px; font-weight: bold; font-size: 1.2em;
             display: flex; justify-content: space-between; align-items: center;
         }
-
-        .team-card-body { padding: 15px; }
+        .team-card-body { padding: 20px; }
 
         .character-row {
             display: flex; align-items: flex-start; justify-content: space-between;
-            padding: 15px 0; border-bottom: 1px solid var(--border-color);
-            flex-wrap: wrap; gap: 15px;
+            padding: 20px 0; border-bottom: 1px solid var(--border-color); flex-wrap: wrap; gap: 15px;
         }
         .character-row:last-child { border-bottom: none; }
 
-        /* Patentes / Ranks */
         .rank-badge {
-            display: inline-flex; align-items: center; gap: 5px;
-            padding: 3px 8px; border-radius: 4px; font-size: 0.85em; font-weight: bold;
-            background-color: rgba(0,0,0,0.3); border: 1px solid;
-            margin-top: 5px; margin-bottom: 5px;
+            display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border-radius: 4px; font-size: 0.9em; font-weight: bold;
+            background-color: rgba(0,0,0,0.3); border: 1px solid; margin-top: 5px; margin-bottom: 5px;
         }
 
-        .attr-badges { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 4px; }
+        .attr-badges { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
         .attr-badges span {
-            background: #2b2b2b; padding: 3px 8px; border-radius: 4px;
-            font-size: 0.85em; color: #bbb; border: 1px solid #444;
-            display: inline-block;
+            background: #2b2b2b; padding: 5px 10px; border-radius: 4px; font-size: 0.9em; color: #bbb; border: 1px solid #444; display: inline-block;
         }
         .attr-badges span b { color: var(--attr-color); margin-left: 3px; font-size: 1.05em; }
 
-        /* Controles Direita */
-        .controls-group {
-            display: flex; flex-direction: column; gap: 10px; align-items: flex-end;
-        }
+        .controls-group { display: flex; flex-direction: column; gap: 12px; align-items: flex-end; }
 
         .hp-controls, .xp-controls { 
             display: flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: flex-end;
-            background: rgba(0,0,0,0.2); padding: 5px 10px; border-radius: 6px;
+            background: rgba(0,0,0,0.2); padding: 8px 12px; border-radius: 6px;
         }
-        .hp-controls input, .xp-controls input { width: 45px; text-align: center; font-weight: bold;}
-        .btn-small { padding: 5px 10px; font-size: 0.9em; }
+        .hp-controls input, .xp-controls input { width: 60px; text-align: center; font-weight: bold; font-size: 1em;}
+        .btn-small { padding: 8px 12px; font-size: 0.9em; }
 
         .status-badge {
-            padding: 5px 10px; border-radius: 12px; font-size: 0.85em;
-            font-weight: bold; text-transform: uppercase;
-            width: 140px; text-align: center;
+            padding: 8px 12px; border-radius: 12px; font-size: 0.9em; font-weight: bold; text-transform: uppercase; width: 160px; text-align: center;
         }
         .status-saudavel { background-color: var(--healthy); color: black; }
         .status-ferido { background-color: var(--injured); color: black; }
         .status-grave { background-color: var(--severe); color: black; }
         .status-morto { background-color: var(--dead); color: white; }
 
-        /* Modais */
+        /* Modais Base */
         .modal-overlay {
-            position: fixed; top: 0; left: 0; right: 0; bottom: 0;
-            background: rgba(0,0,0,0.8); display: none; justify-content: center; align-items: center;
-            z-index: 1000;
+            position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.8); display: none; justify-content: center; align-items: center; z-index: 1000;
         }
         .modal-content {
-            background-color: var(--panel-bg); padding: 25px;
-            border-radius: 8px; width: 500px; border: 1px solid var(--border-color);
-            max-height: 85vh; overflow-y: auto;
+            background-color: var(--panel-bg); padding: 30px; border-radius: 8px; width: 600px; font-size: 18px; border: 1px solid var(--border-color); max-height: 85vh; overflow-y: auto;
         }
+        
         .checkbox-group { display: flex; flex-direction: column; gap: 10px; margin: 20px 0; }
         .checkbox-group label {
-            display: flex; align-items: center; gap: 10px; cursor: pointer;
-            padding: 10px; background-color: #2b2b2b; border-radius: 4px;
+            display: flex; align-items: center; gap: 10px; cursor: pointer; padding: 12px; background-color: #2b2b2b; border-radius: 4px;
         }
-        .checkbox-group input { width: 18px; height: 18px; }
+        .checkbox-group input { width: 22px; height: 22px; }
         
-        #btn-start { width: 100%; padding: 15px; font-size: 1.1em; margin-top: 20px; background-color: #28a745;}
+        #btn-start { width: 100%; padding: 18px; font-size: 1.2em; margin-top: 20px; background-color: #28a745;}
         #btn-start:hover { background-color: #218838; }
-        
         .empty-state { text-align: center; color: #888; font-style: italic; padding: 20px; background: rgba(26,26,26,0.8); border-radius: 6px; }
 
         /* Histórico de Ações */
-        .log-entry {
-            background: #242424; border-left: 4px solid var(--primary-color);
-            padding: 10px 15px; margin-bottom: 10px; border-radius: 4px;
+        .log-entry { background: #242424; border-left: 4px solid var(--primary-color); padding: 12px 18px; margin-bottom: 12px; border-radius: 4px; }
+        .log-meta { font-size: 0.85em; color: #aaa; margin-bottom: 8px; border-bottom: 1px solid #333; padding-bottom: 5px; }
+        .log-text { font-size: 1em; white-space: pre-wrap; }
+
+        /* ==========================================
+           CSS DO MAPA TÁTICO (ISOLADO DO ZOOM NATIVO)
+           ========================================== */
+        .modal-map { 
+            width: 95vw !important; height: 95vh !important; max-height: none !important; 
+            display: flex; gap: 20px; padding: 15px !important; 
+            font-size: 16px !important; /* Protege a grade tática do aumento do restante da UI */
         }
-        .log-meta { font-size: 0.8em; color: #aaa; margin-bottom: 5px; border-bottom: 1px solid #333; padding-bottom: 5px; }
-        .log-text { font-size: 0.95em; white-space: pre-wrap; }
+        
+        .map-sidebar { width: 320px; display: flex; flex-direction: column; gap: 15px; overflow-y: auto; background: rgba(20,20,20,0.8); padding: 15px; border-radius: 8px; border: 1px solid #444; }
+        .sidebar-panel { background: #2b2b2b; padding: 10px; border-radius: 6px; flex-shrink: 0; }
+        
+        /* Protege os inputs e botões dentro da sidebar do mapa para não ficarem gigantes */
+        .map-sidebar button, .map-sidebar input, .map-sidebar select { font-size: 14px; padding: 8px 12px; }
+        .map-sidebar .btn-small { padding: 5px 10px; font-size: 13px; }
+
+        .map-main { flex: 1; display: flex; flex-direction: column; overflow: hidden; background: #000; border-radius: 8px; border: 1px solid #444; position: relative; }
+        .scroll-container { width: 100%; height: 100%; overflow: auto; position: relative; }
+        
+        .board-layout {
+            display: grid;
+            grid-template-columns: 30px 1fr;
+            grid-template-rows: 30px 1fr;
+            transition: width 0.3s ease; 
+            width: 100%; 
+            transform-origin: top left;
+        }
+
+        .board-top-ruler { grid-column: 2; grid-row: 1; display: grid; grid-template-columns: repeat(11, 1fr); background: #222; }
+        .board-side-ruler { grid-column: 1; grid-row: 2; display: grid; grid-template-rows: repeat(8, 1fr); background: #222; }
+        .ruler-cell { display: flex; align-items: center; justify-content: center; font-weight: bold; color: #ccc; font-size: 0.85em; user-select: none; }
+
+        .tactical-grid {
+            grid-column: 2; grid-row: 2;
+            display: grid;
+            grid-template-columns: repeat(11, 1fr);
+            grid-template-rows: repeat(8, 1fr);
+            aspect-ratio: 11 / 8; 
+            width: 100%;
+            background-size: 100% 100%; 
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        .grid-cell {
+            aspect-ratio: 1 / 1; 
+            border: 1px solid rgba(0, 0, 0, 0.4);
+            display: flex; align-items: center; justify-content: center;
+            position: relative;
+        }
+
+        .grid-preto .grid-cell { border: 1px solid rgba(0, 0, 0, 0.6); }
+        .grid-branco .grid-cell { border: 1px solid rgba(255, 255, 255, 0.4); }
+        .grid-oculto .grid-cell { border: none; }
+        .grid-cell.highlight-hover { background-color: rgba(0, 255, 0, 0.3); }
+
+        .map-token {
+            width: 90%; height: 90%; font-size: 16px;
+            display: flex; align-items: center; justify-content: center;
+            font-weight: bold; color: white; cursor: grab; user-select: none;
+            transition: transform 0.1s, opacity 0.3s;
+            position: relative;
+        }
+        .map-token:active { cursor: grabbing; transform: scale(1.1); }
+        .map-token.dragging { opacity: 0.5 !important; }
+
+        .tokens-visivel .map-token { opacity: 1; }
+        .tokens-semi .map-token { opacity: 0.5; }
+        .tokens-oculto .map-token { opacity: 0; pointer-events: none; }
+
+        .text-token { border-radius: 50%; background-color: #222; border: 3px solid #fff; box-shadow: 0 4px 6px rgba(0,0,0,0.7); }
+        .img-token { background-size: contain; background-position: center; background-repeat: no-repeat; filter: drop-shadow(0 4px 4px rgba(0,0,0,0.6)); }
+
+        .reserve-box {
+            min-height: 80px; border: 2px dashed #666; padding: 10px; display: flex; gap: 8px; flex-wrap: wrap; background: rgba(0,0,0,0.3); border-radius: 6px;
+        }
+        .reserve-box .map-token { width: 50px; height: 50px; position: static !important; }
+
+        .token-tooltip-label {
+            position: absolute; bottom: -20px; background: rgba(0,0,0,0.8); padding: 2px 5px; font-size: 12px; border-radius: 3px; white-space: nowrap; pointer-events: none;
+        }
+        
+        .upload-btn-wrapper { position: relative; overflow: hidden; display: inline-block; width: 100%; }
+        .upload-btn-wrapper input[type=file] { font-size: 100px; position: absolute; left: 0; top: 0; opacity: 0; cursor: pointer; }
     </style>
 </head>
 <body>
@@ -239,7 +291,7 @@
     </div>
 
     <h2>👥 Equipes envolvidas</h2>
-    <p style="font-size: 0.85em; color: #aaa; margin-top: -10px;">(Máximo de 7 equipes e 7 jogadores por equipe. HP inicial 100. Atributos de 1 a 20 e XP de 0 a 100.)</p>
+    <p style="font-size: 0.85em; color: #aaa; margin-top: -10px;">(Máximo de 7 equipes e 7 jogadores por equipe. HP inicial 100. Atributos e XP de 0 a 100.)</p>
     
     <div id="teams-container"></div>
     
@@ -252,6 +304,7 @@
     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; flex-wrap: wrap; gap: 10px;">
         <h1>🚔 Gerenciador tático</h1>
         <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+            <button onclick="openMapModal()" style="background-color: #8e44ad;">🗺️ Abrir Mapa Tático</button>
             <button onclick="openLogViewerModal()" style="background-color: #17a2b8;">📖 Histórico do GM</button>
             <button onclick="pauseGame()" style="background-color: #ffc107; color: black;">⚙️ Pausar e editar</button>
             <button onclick="openExportModal()" style="background-color: #dc3545;">Finalizar e salvar 💾</button>
@@ -272,18 +325,75 @@
         <button onclick="openTurnModal()" style="padding: 12px 20px; font-size: 1.1em; background-color: var(--secondary-color);">Configurar próximo turno ⏩</button>
     </div>
 
-    <div id="game-teams-container">
-        </div>
+    <div id="game-teams-container"></div>
     
     <div style="margin-top: 20px; font-size: 0.9em; color: #888;">
         Equipes aguardando sua vez na rodada: <strong id="teams-pending-list" style="color: #ccc;">Todas</strong>
     </div>
 </div>
 
+<div id="modal-map" class="modal-overlay tokens-visivel">
+    <div class="modal-content modal-map">
+        <div class="map-sidebar">
+            <h2 style="margin: 0; font-size: 1.3em; flex-shrink: 0;">🗺️ Controle Tático</h2>
+            
+            <div class="sidebar-panel">
+                <label style="font-weight: bold; font-size: 0.9em; display: block; margin-bottom: 8px;">Imagem de Fundo (Cenário):</label>
+                <div class="upload-btn-wrapper">
+                    <button style="width: 100%; background: #444;">📁 Procurar Arquivo</button>
+                    <input type="file" accept="image/*" onchange="loadMapBackground(event)">
+                </div>
+                <button onclick="clearMapBackground()" style="background: #dc3545; width: 100%; padding: 5px; margin-top: 5px; font-size: 0.85em;">Limpar Fundo</button>
+            </div>
+
+            <div class="sidebar-panel">
+                <label style="font-weight: bold; font-size: 0.9em;">Visual da Grade e Tokens:</label>
+                <button id="btn-toggle-grid" onclick="toggleMapGrid()" style="width: 100%; background: #444; margin-top: 5px;">Grade: Preta</button>
+                <button id="btn-toggle-tokens" onclick="toggleTokenOpacity()" style="width: 100%; background: #444; margin-top: 5px;">Tokens: Visíveis</button>
+            </div>
+
+            <div class="sidebar-panel">
+                <label style="font-weight: bold; font-size: 0.9em;">🔎 Foco de Câmera (Zoom):</label>
+                <select id="zoom-select" style="width: 100%; margin-top: 5px;" onchange="applyZoom()">
+                    <option value="all">Visão Geral (Sem Zoom)</option>
+                </select>
+            </div>
+
+            <div class="sidebar-panel" style="display: flex; flex-direction: column; min-height: 120px;">
+                <label style="font-weight: bold; font-size: 0.9em; display: block; margin-bottom: 8px;">📥 Reserva (Fora do Tabuleiro)</label>
+                <p style="font-size: 0.75em; color: #aaa; margin-top: -5px;">Arraste para o tabuleiro ou de volta para cá.</p>
+                <div id="token-reserve" class="reserve-box" style="flex: 1; overflow-y: auto;" ondragover="handleDragOver(event)" ondragleave="handleDragLeave(event)" ondrop="handleDropReserve(event)">
+                    </div>
+            </div>
+
+            <div class="sidebar-panel">
+                <label style="font-weight: bold; font-size: 0.9em; display: block; margin-bottom: 8px;">📸 Imagens dos Tokens</label>
+                <p style="font-size: 0.75em; color: #aaa; margin-top: -5px;">Cada token representa uma equipe inteira.</p>
+                <div id="token-upload-list" style="display: flex; flex-direction: column; gap: 8px; max-height: 150px; overflow-y: auto;">
+                    </div>
+            </div>
+
+            <button onclick="closeMapModal()" style="background: #555; width: 100%; flex-shrink: 0;">Fechar Mapa</button>
+        </div>
+
+        <div class="map-main">
+            <div class="scroll-container" id="map-scroll-container">
+                <div class="board-layout" id="board-layout">
+                    <div class="board-top-ruler" id="grid-coords-top"></div>
+                    <div class="board-side-ruler" id="grid-coords-side"></div>
+                    
+                    <div class="tactical-grid grid-preto" id="tactical-grid">
+                        </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
 <div id="modal-turn" class="modal-overlay">
     <div class="modal-content">
         <h2 id="modal-title">Quem participa deste turno?</h2>
-        <p style="font-size: 0.9em; color: #aaa;">DICA: Selecione todas as equipes envolvidas na cena agora (ex: atirador e alvo).</p>
+        <p style="font-size: 0.9em; color: #aaa;">DICA: Selecione todas as equipes envolvidas na cena agora.</p>
         <div class="checkbox-group" id="modal-team-checkboxes"></div>
         <div style="display: flex; justify-content: flex-end; gap: 10px;">
             <button style="background: #555;" onclick="closeTurnModal()">Cancelar</button>
@@ -295,8 +405,8 @@
 <div id="modal-log-entry" class="modal-overlay">
     <div class="modal-content">
         <h2>✍️ Registro do turno (GM)</h2>
-        <p style="font-size: 0.9em; color: #aaa;">Descreva brevemente o que aconteceu neste turno envolvendo as equipes selecionadas.</p>
-        <textarea id="turn-log-text" rows="5" placeholder="Ex: O Sargento atirou no suspeito que estava fugindo pela janela..."></textarea>
+        <p style="font-size: 0.9em; color: #aaa;">Descreva brevemente o que aconteceu neste turno.</p>
+        <textarea id="turn-log-text" rows="5" placeholder="Ex: O Sargento atirou no suspeito..."></textarea>
         <div style="display: flex; justify-content: space-between; margin-top: 15px;">
             <button style="background: #dc3545;" onclick="submitTurnLog(true)">Pular</button>
             <button style="background: #28a745;" onclick="submitTurnLog(false)">Registrar</button>
@@ -305,10 +415,9 @@
 </div>
 
 <div id="modal-view-logs" class="modal-overlay">
-    <div class="modal-content" style="width: 600px;">
+    <div class="modal-content" style="width: 800px;">
         <h2>📖 Diário da Sessão</h2>
-        <div id="logs-container" style="max-height: 400px; overflow-y: auto; margin-bottom: 15px;">
-            </div>
+        <div id="logs-container" style="max-height: 400px; overflow-y: auto; margin-bottom: 15px;"></div>
         <div style="display: flex; justify-content: space-between; gap: 10px; border-top: 1px solid #444; padding-top: 15px;">
             <button style="background: #dc3545; padding: 8px;" onclick="clearLogs()">Limpar Histórico</button>
             <div style="display: flex; gap: 10px;">
@@ -322,7 +431,7 @@
 <div id="modal-export" class="modal-overlay">
     <div class="modal-content">
         <h2>💾 Partida salva!</h2>
-        <p style="font-size: 0.95em;">O código abaixo contém todo o progresso atual. <strong>Copie-o e guarde-o</strong> para a próxima aula.</p>
+        <p style="font-size: 0.95em;">O código abaixo contém todo o progresso atual. Copie-o e guarde-o.</p>
         <textarea id="export-textarea" rows="6" readonly style="background-color: #121212; border: 1px solid #555;"></textarea>
         <div style="display: flex; flex-direction: column; gap: 10px; margin-top: 15px;">
             <button onclick="copyExport()" style="background-color: #28a745; font-size: 1.1em;">📋 Copiar código</button>
@@ -334,7 +443,6 @@
 <div id="modal-transfer" class="modal-overlay">
     <div class="modal-content">
         <h2>🔄 Transferir Personagem</h2>
-        <p style="font-size: 0.9em; color: #aaa;">Selecione para qual equipe este personagem deve ser movido:</p>
         <select id="transfer-team-select" style="width: 100%; margin: 15px 0; padding: 10px;"></select>
         <div style="display: flex; justify-content: flex-end; gap: 10px;">
             <button style="background: #555;" onclick="closeTransferModal()">Cancelar</button>
@@ -347,6 +455,10 @@
     const MAX_TEAMS = 7;
     const MAX_MEMBERS = 7;
     const TEAM_COLORS = ["#ff5252", "#448aff", "#69f0ae", "#ffd740", "#e040fb", "#ffab40", "#b2ebf2"];
+    
+    // TABULEIRO CONFIG
+    const MAP_COLS = 11;
+    const MAP_ROWS = 8;
 
     function generateId() {
         return 'id_' + Math.random().toString(36).substr(2, 9);
@@ -359,31 +471,326 @@
         teams: [], 
         pendingTeamIds: [], 
         currentTurnTeams: [],
-        logs: [] // Array para guardar os históricos
+        logs: [],
+        mapData: {
+            bgImage: "",
+            gridColor: "preto",
+            tokenOpacity: "visivel"
+        }
     };
 
     let memberToTransfer = null;
-    let tempSelectedTeams = []; // Guarda os times selecionados no modal de turno antes de ir pro log
+    let tempSelectedTeams = []; 
+    let draggedTokenId = null;
 
     // ==========================================
-    // FUNÇÕES VISUAIS DINÂMICAS (Tempo, Clima e Patentes)
+    // SISTEMA DE COMPRESSÃO INTELIGENTE DE IMAGENS
+    // ==========================================
+    function processImageBase64(file, maxSize, callback) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            const img = new Image();
+            img.onload = function() {
+                const canvas = document.createElement('canvas');
+                let w = img.width; let h = img.height;
+                if (w > maxSize || h > maxSize) {
+                    if (w > h) { h = Math.round(h * maxSize / w); w = maxSize; }
+                    else { w = Math.round(w * maxSize / h); h = maxSize; }
+                }
+                canvas.width = w; canvas.height = h;
+                const ctx = canvas.getContext('2d');
+                ctx.drawImage(img, 0, 0, w, h);
+                
+                let mimeType = file.type === 'image/png' ? 'image/png' : 'image/jpeg';
+                let quality = mimeType === 'image/jpeg' ? 0.8 : undefined; 
+                
+                callback(canvas.toDataURL(mimeType, quality));
+            };
+            img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+    }
+
+    // ==========================================
+    // MAPA TÁTICO E CONTROLES VISUAIS
+    // ==========================================
+    function initTacticalGrid() {
+        const grid = document.getElementById('tactical-grid');
+        const topRuler = document.getElementById('grid-coords-top');
+        const sideRuler = document.getElementById('grid-coords-side');
+        
+        grid.innerHTML = ''; topRuler.innerHTML = ''; sideRuler.innerHTML = '';
+
+        for (let i = 0; i < MAP_COLS; i++) {
+            let letra = String.fromCharCode(65 + i);
+            let div = document.createElement('div');
+            div.className = 'ruler-cell'; div.innerText = letra;
+            topRuler.appendChild(div);
+        }
+
+        for (let i = 0; i < MAP_ROWS; i++) {
+            let div = document.createElement('div');
+            div.className = 'ruler-cell'; div.innerText = i + 1;
+            sideRuler.appendChild(div);
+        }
+
+        for (let y = 0; y < MAP_ROWS; y++) {
+            for (let x = 0; x < MAP_COLS; x++) {
+                const cell = document.createElement('div');
+                cell.className = 'grid-cell';
+                cell.dataset.x = x;
+                cell.dataset.y = y;
+                cell.addEventListener('dragover', handleDragOver);
+                cell.addEventListener('dragleave', handleDragLeave);
+                cell.addEventListener('drop', handleDropGrid);
+                grid.appendChild(cell);
+            }
+        }
+    }
+
+    function openMapModal() {
+        document.getElementById('modal-map').style.display = 'flex';
+        
+        const grid = document.getElementById('tactical-grid');
+        if(gameState.mapData.bgImage) {
+            grid.style.backgroundImage = `url('${gameState.mapData.bgImage}')`;
+        } else {
+            grid.style.backgroundImage = '';
+        }
+        
+        setMapGridClass(gameState.mapData.gridColor || 'preto');
+        setTokenOpacityClass(gameState.mapData.tokenOpacity || 'visivel');
+
+        const zoomSelect = document.getElementById('zoom-select');
+        const uploadList = document.getElementById('token-upload-list');
+        zoomSelect.innerHTML = '<option value="all">Visão Geral (Sem Zoom)</option>';
+        uploadList.innerHTML = '';
+
+        gameState.teams.forEach((team, idx) => {
+            zoomSelect.innerHTML += `<option value="${team.id}">${team.name}</option>`;
+            
+            const color = TEAM_COLORS[idx % TEAM_COLORS.length];
+            uploadList.innerHTML += `
+                <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #444; padding-bottom: 5px;">
+                    <span style="font-size: 0.85em; color: ${color};">🛡️ ${team.name}</span>
+                    <div class="upload-btn-wrapper" style="width: auto;">
+                        <button class="btn-small" style="background: #444;">📁 Imagem</button>
+                        <input type="file" accept="image/*" onchange="loadTokenImage(event, '${team.id}')">
+                    </div>
+                </div>
+            `;
+        });
+
+        renderTokens();
+        applyZoom(); 
+    }
+
+    function closeMapModal() {
+        document.getElementById('modal-map').style.display = 'none';
+    }
+
+    function loadMapBackground(event) {
+        const file = event.target.files[0];
+        if (!file) return;
+        processImageBase64(file, 1200, (base64Str) => {
+            gameState.mapData.bgImage = base64Str;
+            document.getElementById('tactical-grid').style.backgroundImage = `url('${base64Str}')`;
+        });
+    }
+
+    function clearMapBackground() {
+        gameState.mapData.bgImage = "";
+        document.getElementById('tactical-grid').style.backgroundImage = '';
+    }
+
+    function loadTokenImage(event, teamId) {
+        const file = event.target.files[0];
+        if (!file) return;
+        processImageBase64(file, 250, (base64Str) => {
+            const team = gameState.teams.find(t => t.id === teamId);
+            if(team) team.tokenImage = base64Str;
+            renderTokens();
+        });
+    }
+
+    // Toggle da Grade
+    function setMapGridClass(colorState) {
+        const grid = document.getElementById('tactical-grid');
+        const btn = document.getElementById('btn-toggle-grid');
+        grid.className = `tactical-grid grid-${colorState}`;
+        btn.innerText = `Grade: ${colorState.charAt(0).toUpperCase() + colorState.slice(1)}`;
+        gameState.mapData.gridColor = colorState;
+    }
+
+    function toggleMapGrid() {
+        let current = gameState.mapData.gridColor || 'preto';
+        if (current === 'preto') setMapGridClass('branco');
+        else if (current === 'branco') setMapGridClass('oculto');
+        else setMapGridClass('preto');
+    }
+
+    // Toggle da Opacidade dos Tokens
+    function setTokenOpacityClass(state) {
+        const modalMap = document.getElementById('modal-map');
+        const btn = document.getElementById('btn-toggle-tokens');
+        
+        modalMap.classList.remove('tokens-visivel', 'tokens-semi', 'tokens-oculto');
+        modalMap.classList.add(`tokens-${state}`);
+        
+        if (state === 'visivel') btn.innerText = "Tokens: Visíveis";
+        else if (state === 'semi') btn.innerText = "Tokens: Semi-transparentes";
+        else if (state === 'oculto') btn.innerText = "Tokens: Invisíveis";
+        
+        gameState.mapData.tokenOpacity = state;
+    }
+
+    function toggleTokenOpacity() {
+        let current = gameState.mapData.tokenOpacity || 'visivel';
+        if (current === 'visivel') setTokenOpacityClass('semi');
+        else if (current === 'semi') setTokenOpacityClass('oculto');
+        else setTokenOpacityClass('visivel');
+    }
+
+    function applyZoom() {
+        const teamId = document.getElementById('zoom-select').value;
+        const layout = document.getElementById('board-layout');
+        const container = document.getElementById('map-scroll-container');
+
+        if (teamId === 'all') {
+            layout.style.width = '100%';
+        } else {
+            const team = gameState.teams.find(t => t.id === teamId);
+            if (!team || team.x === undefined) {
+                document.getElementById('zoom-select').value = 'all';
+                layout.style.width = '100%';
+                return alert("A equipe selecionada está fora do tabuleiro (na reserva).");
+            }
+
+            layout.style.width = '215%'; 
+            
+            setTimeout(() => {
+                const grid = document.getElementById('tactical-grid');
+                const cellW = grid.offsetWidth / MAP_COLS;
+                const cellH = grid.offsetHeight / MAP_ROWS;
+                
+                const targetX = (team.x * cellW) + (cellW/2) + 30;
+                const targetY = (team.y * cellH) + (cellH/2) + 30;
+
+                container.scrollLeft = targetX - (container.offsetWidth / 2);
+                container.scrollTop = targetY - (container.offsetHeight / 2);
+            }, 100);
+        }
+    }
+
+    // Drag and Drop Lógica
+    function handleDragStart(e) {
+        draggedTokenId = this.dataset.team;
+        setTimeout(() => this.classList.add('dragging'), 0);
+        e.dataTransfer.effectAllowed = 'move';
+    }
+
+    function handleDragEnd() {
+        this.classList.remove('dragging');
+        draggedTokenId = null;
+        document.querySelectorAll('.grid-cell').forEach(c => c.classList.remove('highlight-hover'));
+        document.getElementById('token-reserve').classList.remove('highlight-hover');
+    }
+
+    function handleDragOver(e) {
+        e.preventDefault();
+        if(this.classList.contains('grid-cell') || this.id === 'token-reserve') this.classList.add('highlight-hover');
+    }
+
+    function handleDragLeave(e) {
+        this.classList.remove('highlight-hover');
+    }
+
+    function handleDropGrid(e) {
+        e.preventDefault(); this.classList.remove('highlight-hover');
+        if (!draggedTokenId) return;
+
+        if (this.querySelectorAll('.map-token').length > 0) {
+            return alert("Espaço já ocupado por outra equipe.");
+        }
+
+        const team = gameState.teams.find(t => t.id === draggedTokenId);
+        if(team) {
+            team.x = parseInt(this.dataset.x);
+            team.y = parseInt(this.dataset.y);
+            renderTokens();
+            applyZoom(); 
+        }
+    }
+
+    function handleDropReserve(e) {
+        e.preventDefault(); this.classList.remove('highlight-hover');
+        if (!draggedTokenId) return;
+
+        const team = gameState.teams.find(t => t.id === draggedTokenId);
+        if(team) {
+            team.x = undefined; team.y = undefined;
+            renderTokens();
+            applyZoom(); 
+        }
+    }
+
+    function renderTokens() {
+        document.querySelectorAll('.map-token').forEach(t => t.remove());
+        const reserve = document.getElementById('token-reserve');
+        const grid = document.getElementById('tactical-grid');
+
+        gameState.teams.forEach((team, idx) => {
+            const token = document.createElement('div');
+            token.className = 'map-token';
+            token.draggable = true;
+            token.dataset.team = team.id;
+            
+            const color = TEAM_COLORS[idx % TEAM_COLORS.length];
+
+            if (team.tokenImage) {
+                token.classList.add('img-token');
+                token.style.backgroundImage = `url('${team.tokenImage}')`;
+            } else {
+                token.classList.add('text-token');
+                token.innerText = team.name.substring(0, 2).toUpperCase();
+                token.style.borderColor = color;
+            }
+
+            const label = document.createElement('div');
+            label.className = 'token-tooltip-label';
+            label.innerText = team.name;
+            token.appendChild(label);
+
+            token.addEventListener('dragstart', handleDragStart);
+            token.addEventListener('dragend', handleDragEnd);
+
+            if (team.x !== undefined && team.y !== undefined) {
+                const cell = Array.from(grid.children).find(c => parseInt(c.dataset.x) === team.x && parseInt(c.dataset.y) === team.y);
+                if (cell) {
+                    token.style.position = 'absolute';
+                    cell.appendChild(token);
+                } else {
+                    token.style.position = 'static';
+                    reserve.appendChild(token);
+                }
+            } else {
+                token.style.position = 'static';
+                reserve.appendChild(token);
+            }
+        });
+    }
+
+    // ==========================================
+    // FUNÇÕES RESTANTES (Mecânicas da UI)
     // ==========================================
     function updateBackground(timeStr) {
         const [hours] = timeStr.split(':').map(Number);
         let gradient = "";
-        
-        if (hours >= 5 && hours < 7) {
-            gradient = "linear-gradient(135deg, #1c1c3c, #ff7e5f)";
-        } else if (hours >= 7 && hours < 17) {
-            gradient = "linear-gradient(135deg, #2980b9, #6dd5fa)";
-        } else if (hours >= 17 && hours < 19) {
-            gradient = "linear-gradient(135deg, #ff9966, #ff5e62)";
-        } else if (hours >= 19 && hours <= 23) {
-            gradient = "linear-gradient(135deg, #0f2027, #203a43, #2c5364)";
-        } else {
-            gradient = "linear-gradient(135deg, #000000, #130f40)";
-        }
-        
+        if (hours >= 5 && hours < 7) gradient = "linear-gradient(135deg, #1c1c3c, #ff7e5f)";
+        else if (hours >= 7 && hours < 17) gradient = "linear-gradient(135deg, #2980b9, #6dd5fa)";
+        else if (hours >= 17 && hours < 19) gradient = "linear-gradient(135deg, #ff9966, #ff5e62)";
+        else if (hours >= 19 && hours <= 23) gradient = "linear-gradient(135deg, #0f2027, #203a43, #2c5364)";
+        else gradient = "linear-gradient(135deg, #000000, #130f40)";
         document.body.style.background = gradient;
         document.body.style.backgroundAttachment = "fixed";
     }
@@ -392,7 +799,6 @@
         const [hours] = time.split(':').map(Number);
         const isNight = hours >= 18 || hours < 6;
         let icon = "";
-        
         switch(weather) {
             case "Limpo": icon = isNight ? "🌙" : "☀️"; break;
             case "Nublado": icon = "☁️"; break;
@@ -404,275 +810,50 @@
         return `${icon} ${weather}`;
     }
 
-    function getRankInfo(xp) {
-        if (xp < 20) return { name: "Recruta", level: 1, emoji: "🔰", color: "#81c784" }; 
-        if (xp < 40) return { name: "Soldado", level: xp < 30 ? 2 : 3, emoji: "🪖", color: "#64b5f6" }; 
-        if (xp < 60) return { name: "Cabo", level: xp < 50 ? 4 : 5, emoji: "🎖️", color: "#ba68c8" }; 
-        if (xp < 80) return { name: "Sargento", level: xp < 70 ? 6 : 7, emoji: "👮", color: "#ffb74d" }; 
-        if (xp < 95) return { name: "Tenente", level: xp < 90 ? 8 : 9, emoji: "🦅", color: "#e0e0e0" }; 
-        return { name: "Capitão", level: 10, emoji: "⭐️", color: "#ffd700" }; 
-    }
-
     function updateAttrTotal(memberId) {
         const memberDiv = document.getElementById(memberId);
         if (!memberDiv) return;
-        
-        const forVal = parseInt(memberDiv.querySelector('.attr-for').value) || 0;
-        const agiVal = parseInt(memberDiv.querySelector('.attr-agi').value) || 0;
-        const vigVal = parseInt(memberDiv.querySelector('.attr-vig').value) || 0;
-        const intVal = parseInt(memberDiv.querySelector('.attr-int').value) || 0;
-        const perVal = parseInt(memberDiv.querySelector('.attr-per').value) || 0;
-        const prsVal = parseInt(memberDiv.querySelector('.attr-prs').value) || 0;
-        
-        const total = forVal + agiVal + vigVal + intVal + perVal + prsVal;
+        const total = ['for','agi','vig','int','per','prs'].reduce((acc, key) => acc + (parseInt(memberDiv.querySelector(`.attr-${key}`).value) || 0), 0);
         const totalEl = document.getElementById(`total_${memberId}`);
-        
         if (totalEl) {
             totalEl.innerText = `Total: ${total}/60`;
-            if (total === 60) {
-                totalEl.style.color = '#28a745'; 
-            } else if (total < 60) {
-                totalEl.style.color = '#ffc107'; 
-            } else {
-                totalEl.style.color = '#dc3545'; 
-            }
+            if (total === 60) totalEl.style.color = '#28a745'; 
+            else if (total < 60) totalEl.style.color = '#ffc107'; 
+            else totalEl.style.color = '#dc3545'; 
         }
     }
 
-    // ==========================================
-    // LÓGICA DE HISTÓRICO DE AÇÕES (LOG)
-    // ==========================================
-    function openLogViewerModal() {
-        const container = document.getElementById('logs-container');
-        container.innerHTML = '';
-        
-        if (!gameState.logs || gameState.logs.length === 0) {
-            container.innerHTML = `<div class="empty-state">Nenhum registro encontrado nesta sessão.</div>`;
-        } else {
-            // Renderiza de trás pra frente (mais recente primeiro)
-            [...gameState.logs].reverse().forEach(log => {
-                container.innerHTML += `
-                    <div class="log-entry">
-                        <div class="log-meta">
-                            📅 ${log.realDate} | 🕒 Jogo: ${log.gameTime} | 🛡️ Equipes: ${log.teamsInvolved}
-                        </div>
-                        <div class="log-text">${log.description}</div>
-                    </div>
-                `;
-            });
-        }
-        document.getElementById('modal-view-logs').style.display = 'flex';
-    }
-
-    function closeLogViewerModal() {
-        document.getElementById('modal-view-logs').style.display = 'none';
-    }
-
-    function clearLogs() {
-        if(confirm("Tem certeza que deseja limpar todo o histórico? Isso não afeta as vidas ou times, apenas os textos.")) {
-            gameState.logs = [];
-            openLogViewerModal(); // Atualiza a tela
-        }
-    }
-
-    function downloadLogs() {
-        if (!gameState.logs || gameState.logs.length === 0) {
-            return alert("Não há registros para baixar.");
-        }
-        
-        let textContent = "DIÁRIO DE SESSÃO - RPG POLICIAL\n===============================\n\n";
-        
-        gameState.logs.forEach(log => {
-            textContent += `Data: ${log.realDate}\n`;
-            textContent += `Horário no Jogo: ${log.gameTime}\n`;
-            textContent += `Equipes Envolvidas: ${log.teamsInvolved}\n`;
-            textContent += `Acontecimento: \n${log.description}\n`;
-            textContent += `-------------------------------\n\n`;
-        });
-        
-        const blob = new Blob([textContent], { type: "text/plain;charset=utf-8" });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        
-        // Nome do arquivo baseado na data de hoje
-        const dateString = new Date().toLocaleDateString('pt-BR').replace(/\//g, '-');
-        a.download = `Sessao_RPG_${dateString}.txt`;
-        
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-    }
-
-    // ==========================================
-    // LÓGICA DO JOGO, TRANSFERÊNCIA E INTERFACE
-    // ==========================================
     function generateMemberHTML(id, name = "", xp = 0, attrs = { for: 10, agi: 10, vig: 10, int: 10, per: 10, prs: 10 }) {
         const total = attrs.for + attrs.agi + attrs.vig + attrs.int + attrs.per + attrs.prs;
         let totalColor = total === 60 ? '#28a745' : (total < 60 ? '#ffc107' : '#dc3545');
-
         return `
-            <div style="width: 100%; display: flex; gap: 10px; align-items: center;">
+            <div style="width: 100%; display: flex; gap: 12px; align-items: center;">
                 <span>👤</span>
                 <input type="text" placeholder="Nome do personagem" class="member-name" value="${name}" style="flex: 1;">
-                <label style="color: #aaa; font-size: 0.9em;">XP: 
-                    <input type="number" class="member-xp" value="${xp}" min="0" max="100" style="width: 50px;">
+                <label style="color: #aaa; font-size: 1em;">XP: 
+                    <input type="number" class="member-xp" value="${xp}" min="0" max="100" style="width: 60px;">
                 </label>
-                <button class="btn-small" style="background: #ff9800; color: black;" onclick="openTransferModal('${id}')" title="Transferir para outra equipe">🔄 Transferir</button>
-                <button class="btn-small" style="background: #dc3545;" onclick="removeElement('${id}')" title="Excluir personagem">X</button>
+                <button class="btn-small" style="background: #ff9800; color: black;" onclick="openTransferModal('${id}')" title="Transferir">🔄 Transferir</button>
+                <button class="btn-small" style="background: #dc3545;" onclick="removeElement('${id}')">X</button>
             </div>
-            <div class="attributes-setup" style="display: flex; gap: 10px; width: 100%; flex-wrap: wrap; margin-top: 5px; font-size: 0.85em; align-items: center;">
-                <label>FOR <input type="number" class="attr-for" value="${attrs.for}" min="0" max="20" style="width: 40px; padding: 4px;" oninput="updateAttrTotal('${id}')"></label>
-                <label>AGI <input type="number" class="attr-agi" value="${attrs.agi}" min="0" max="20" style="width: 40px; padding: 4px;" oninput="updateAttrTotal('${id}')"></label>
-                <label>VIG <input type="number" class="attr-vig" value="${attrs.vig}" min="0" max="20" style="width: 40px; padding: 4px;" oninput="updateAttrTotal('${id}')"></label>
-                <label>INT <input type="number" class="attr-int" value="${attrs.int}" min="0" max="20" style="width: 40px; padding: 4px;" oninput="updateAttrTotal('${id}')"></label>
-                <label>PER <input type="number" class="attr-per" value="${attrs.per}" min="0" max="20" style="width: 40px; padding: 4px;" oninput="updateAttrTotal('${id}')"></label>
-                <label>PRS <input type="number" class="attr-prs" value="${attrs.prs}" min="0" max="20" style="width: 40px; padding: 4px;" oninput="updateAttrTotal('${id}')"></label>
+            <div class="attributes-setup" style="display: flex; gap: 12px; width: 100%; flex-wrap: wrap; margin-top: 5px; font-size: 1em; align-items: center;">
+                <label>FOR <input type="number" class="attr-for" value="${attrs.for}" min="0" max="20" style="width: 50px; padding: 6px;" oninput="updateAttrTotal('${id}')"></label>
+                <label>AGI <input type="number" class="attr-agi" value="${attrs.agi}" min="0" max="20" style="width: 50px; padding: 6px;" oninput="updateAttrTotal('${id}')"></label>
+                <label>VIG <input type="number" class="attr-vig" value="${attrs.vig}" min="0" max="20" style="width: 50px; padding: 6px;" oninput="updateAttrTotal('${id}')"></label>
+                <label>INT <input type="number" class="attr-int" value="${attrs.int}" min="0" max="20" style="width: 50px; padding: 6px;" oninput="updateAttrTotal('${id}')"></label>
+                <label>PER <input type="number" class="attr-per" value="${attrs.per}" min="0" max="20" style="width: 50px; padding: 6px;" oninput="updateAttrTotal('${id}')"></label>
+                <label>PRS <input type="number" class="attr-prs" value="${attrs.prs}" min="0" max="20" style="width: 50px; padding: 6px;" oninput="updateAttrTotal('${id}')"></label>
                 <div style="margin-left: auto; font-weight: bold; color: ${totalColor}; padding: 0 10px; background: rgba(0,0,0,0.3); border-radius: 4px;" id="total_${id}">Total: ${total}/60</div>
             </div>
         `;
     }
 
-    function openTransferModal(memberId) {
-        memberToTransfer = memberId;
-        const currentTeamId = document.getElementById(memberId).closest('.team-setup').id;
-        const select = document.getElementById('transfer-team-select');
-        select.innerHTML = '';
-        
-        const teams = document.querySelectorAll('.team-setup');
-        let optionsCount = 0;
-
-        teams.forEach(t => {
-            if (t.id !== currentTeamId) {
-                const teamName = t.querySelector('.team-name').value || 'Equipe sem nome';
-                select.innerHTML += `<option value="${t.id}">${teamName}</option>`;
-                optionsCount++;
-            }
-        });
-
-        if (optionsCount === 0) {
-            return alert("Você precisa criar pelo menos mais uma equipe para poder transferir alguém.");
-        }
-
-        document.getElementById('modal-transfer').style.display = 'flex';
-    }
-
-    function closeTransferModal() {
-        document.getElementById('modal-transfer').style.display = 'none';
-        memberToTransfer = null;
-    }
-
-    function confirmTransfer() {
-        const targetTeamId = document.getElementById('transfer-team-select').value;
-        if (!targetTeamId || !memberToTransfer) return;
-
-        const targetContainer = document.getElementById(`members_${targetTeamId}`);
-        
-        if (targetContainer.querySelectorAll('.member-setup').length >= MAX_MEMBERS) {
-            return alert(`A equipe de destino já atingiu o limite de ${MAX_MEMBERS} personagens.`);
-        }
-
-        const memberEl = document.getElementById(memberToTransfer);
-        targetContainer.appendChild(memberEl); 
-        
-        closeTransferModal();
-    }
-
-    function importGame() {
-        const dataStr = document.getElementById('import-data').value.trim();
-        if (!dataStr) return alert("Por favor, cole o código do jogo salvo antes de carregar.");
-
-        try {
-            const parsedData = JSON.parse(dataStr);
-            if (parsedData.teams && typeof parsedData.round === 'number') {
-                gameState = parsedData;
-                if (!gameState.currentTurnTeams) gameState.currentTurnTeams = gameState.teams.map(t => t.id);
-                if (!gameState.logs) gameState.logs = []; // Garante compatibilidade com saves que não tinham log
-
-                updateBackground(gameState.time);
-                document.getElementById('screen-setup').style.display = 'none';
-                document.getElementById('screen-game').style.display = 'block';
-                
-                updateGameHeader();
-                renderGameTeams();
-            } else {
-                alert("Código inválido. Verifique se copiou corretamente.");
-            }
-        } catch (e) {
-            alert("Erro ao ler o código. Certifique-se de colar exatamente o texto gerado.");
-        }
-    }
-
-    function openExportModal() {
-        document.getElementById('export-textarea').value = JSON.stringify(gameState);
-        document.getElementById('modal-export').style.display = 'flex';
-    }
-
-    function closeExportModal() { document.getElementById('modal-export').style.display = 'none'; }
-
-    function copyExport() {
-        const textarea = document.getElementById('export-textarea');
-        textarea.select();
-        document.execCommand('copy');
-        alert("Código copiado! Guarde-o para a próxima aula.\n\nDica: Se o código estiver ficando muito grande, limpe o Histórico do GM antes de salvar!");
-    }
-
-    function pauseGame() {
-        const container = document.getElementById('teams-container');
-        container.innerHTML = '';
-        
-        gameState.teams.forEach(team => {
-            const teamDiv = document.createElement('div');
-            teamDiv.className = 'team-setup';
-            teamDiv.id = team.id;
-            
-            teamDiv.innerHTML = `
-                <div style="display: flex; justify-content: space-between; align-items: center;">
-                    <span style="font-size: 1.2em;">🛡️</span>
-                    <input type="text" placeholder="Nome da equipe" class="team-name" value="${team.name}" style="width: 70%; font-weight: bold; font-size: 1.1em;">
-                    <button class="btn-small" style="background: #dc3545;" onclick="removeElement('${team.id}')">Remover equipe</button>
-                </div>
-                <div class="members-container" id="members_${team.id}"></div>
-                <button class="btn-small" style="margin-top: 10px; background: #28a745;" onclick="addMember('${team.id}')">👤 + Adicionar personagem</button>
-            `;
-            container.appendChild(teamDiv);
-
-            team.members.forEach(member => {
-                const memberDiv = document.createElement('div');
-                memberDiv.className = 'member-setup';
-                memberDiv.id = member.id;
-                
-                const attrs = member.attrs || { for: 10, agi: 10, vig: 10, int: 10, per: 10, prs: 10 };
-                const xp = member.xp || 0;
-                memberDiv.innerHTML = generateMemberHTML(member.id, member.name, xp, attrs);
-                
-                document.getElementById(`members_${team.id}`).appendChild(memberDiv);
-            });
-        });
-
-        if (gameState.teams.length === 0) addTeam();
-
-        document.getElementById('setup-time').value = gameState.time;
-        let cleanWeather = gameState.weather.replace(/[^a-zA-Z\s]/g, '').trim();
-        let selectOpt = document.querySelector(`#setup-weather option[value="${cleanWeather}"]`);
-        if(selectOpt) selectOpt.selected = true;
-
-        document.getElementById('screen-game').style.display = 'none';
-        document.getElementById('screen-setup').style.display = 'block';
-        document.getElementById('btn-start').innerText = "💾 SALVAR ALTERAÇÕES E RETOMAR JOGO ▶️";
-    }
-
     function addTeam() {
-        if (document.querySelectorAll('.team-setup').length >= MAX_TEAMS) {
-            return alert(`Você atingiu o limite máximo de ${MAX_TEAMS} equipes.`);
-        }
-
+        if (document.querySelectorAll('.team-setup').length >= MAX_TEAMS) return alert(`Limite máximo de ${MAX_TEAMS} equipes.`);
         const teamId = generateId();
         const container = document.getElementById('teams-container');
         const teamDiv = document.createElement('div');
-        teamDiv.className = 'team-setup';
-        teamDiv.id = teamId;
-        
+        teamDiv.className = 'team-setup'; teamDiv.id = teamId;
         teamDiv.innerHTML = `
             <div style="display: flex; justify-content: space-between; align-items: center;">
                 <span style="font-size: 1.2em;">🛡️</span>
@@ -682,34 +863,24 @@
             <div class="members-container" id="members_${teamId}"></div>
             <button class="btn-small" style="margin-top: 10px; background: #28a745;" onclick="addMember('${teamId}')">👤 + Adicionar personagem</button>
         `;
-        container.appendChild(teamDiv);
-        addMember(teamId); 
+        container.appendChild(teamDiv); addMember(teamId); 
     }
 
     function addMember(teamId) {
-        if (document.querySelectorAll(`#members_${teamId} .member-setup`).length >= MAX_MEMBERS) {
-            return alert(`Você atingiu o limite máximo de ${MAX_MEMBERS} personagens por equipe.`);
-        }
-
+        if (document.querySelectorAll(`#members_${teamId} .member-setup`).length >= MAX_MEMBERS) return alert(`Limite máximo de ${MAX_MEMBERS} personagens.`);
         const memberId = generateId();
         const container = document.getElementById(`members_${teamId}`);
         const memberDiv = document.createElement('div');
-        memberDiv.className = 'member-setup';
-        memberDiv.id = memberId;
-
+        memberDiv.className = 'member-setup'; memberDiv.id = memberId;
         memberDiv.innerHTML = generateMemberHTML(memberId);
         container.appendChild(memberDiv);
     }
 
-    function removeElement(id) {
-        const el = document.getElementById(id);
-        if (el) el.remove();
-    }
+    function removeElement(id) { const el = document.getElementById(id); if (el) el.remove(); }
 
     function getBoundedValue(element, selector, max) {
         let val = parseInt(element.querySelector(selector).value);
-        if (isNaN(val)) return 0;
-        return Math.max(0, Math.min(max, val));
+        return isNaN(val) ? 0 : Math.max(0, Math.min(max, val));
     }
 
     function startGame() {
@@ -720,42 +891,39 @@
         const teamElements = document.querySelectorAll('.team-setup');
         if(teamElements.length === 0) return alert("Adicione pelo menos uma equipe!");
 
-        let newTeams = [];
-        let newPendingTeamIds = [];
+        let newTeams = []; let newPendingTeamIds = [];
 
         teamElements.forEach((teamEl) => {
             const tId = teamEl.id; 
             const teamName = teamEl.querySelector('.team-name').value || "Equipe";
             let teamObj = { id: tId, name: teamName, members: [] };
-
             let oldTeam = gameState.teams.find(t => t.id === tId);
+
+            if (oldTeam) {
+                teamObj.x = oldTeam.x; teamObj.y = oldTeam.y; teamObj.tokenImage = oldTeam.tokenImage;
+            }
 
             const memberElements = teamEl.querySelectorAll('.member-setup');
             memberElements.forEach((memEl) => {
                 const mId = memEl.id;
                 const mName = memEl.querySelector('.member-name').value || "Personagem";
-                
                 let oldMember = oldTeam ? oldTeam.members.find(m => m.id === mId) : null;
-                let currentHp = oldMember ? oldMember.currentHp : 100;
-                let currentXp = getBoundedValue(memEl, '.member-xp', 100);
-
-                const attrs = {
-                    for: getBoundedValue(memEl, '.attr-for', 20),
-                    agi: getBoundedValue(memEl, '.attr-agi', 20),
-                    vig: getBoundedValue(memEl, '.attr-vig', 20),
-                    int: getBoundedValue(memEl, '.attr-int', 20),
-                    per: getBoundedValue(memEl, '.attr-per', 20),
-                    prs: getBoundedValue(memEl, '.attr-prs', 20),
-                };
-
-                teamObj.members.push({ id: mId, name: mName, currentHp: currentHp, xp: currentXp, attrs: attrs });
+                
+                teamObj.members.push({ 
+                    id: mId, name: mName, 
+                    currentHp: oldMember ? oldMember.currentHp : 100, 
+                    xp: getBoundedValue(memEl, '.member-xp', 100), 
+                    attrs: {
+                        for: getBoundedValue(memEl, '.attr-for', 20), agi: getBoundedValue(memEl, '.attr-agi', 20),
+                        vig: getBoundedValue(memEl, '.attr-vig', 20), int: getBoundedValue(memEl, '.attr-int', 20),
+                        per: getBoundedValue(memEl, '.attr-per', 20), prs: getBoundedValue(memEl, '.attr-prs', 20)
+                    } 
+                });
             });
 
             if(teamObj.members.length > 0) {
                 newTeams.push(teamObj);
-                if (gameState.pendingTeamIds.includes(tId) || !oldTeam) {
-                    newPendingTeamIds.push(tId);
-                }
+                if (gameState.pendingTeamIds.includes(tId) || !oldTeam) newPendingTeamIds.push(tId);
             }
         });
 
@@ -763,34 +931,19 @@
 
         gameState.teams = newTeams;
         gameState.pendingTeamIds = newPendingTeamIds;
-
         gameState.currentTurnTeams = gameState.currentTurnTeams.filter(id => gameState.teams.some(t => t.id === id));
-        if (gameState.currentTurnTeams.length === 0 && gameState.teams.length > 0) {
-            gameState.currentTurnTeams = gameState.teams.map(t => t.id); 
-        }
+        if (gameState.currentTurnTeams.length === 0 && gameState.teams.length > 0) gameState.currentTurnTeams = gameState.teams.map(t => t.id); 
 
         document.getElementById('screen-setup').style.display = 'none';
         document.getElementById('screen-game').style.display = 'block';
-        
-        updateGameHeader();
-        renderGameTeams();
+        updateGameHeader(); renderGameTeams();
     }
-
-    window.onload = () => { 
-        updateBackground(document.getElementById('setup-time').value);
-        addTeam(); 
-    };
 
     function updateGameHeader() {
         document.getElementById('game-time').innerText = gameState.time;
         document.getElementById('game-weather').innerText = getFormattedWeather(gameState.weather, gameState.time);
         document.getElementById('game-round').innerText = gameState.round;
-
-        const pendingNames = gameState.pendingTeamIds.map(id => {
-            const t = gameState.teams.find(team => team.id === id);
-            return t ? t.name : '';
-        }).filter(n => n);
-        
+        const pendingNames = gameState.pendingTeamIds.map(id => { const t = gameState.teams.find(team => team.id === id); return t ? t.name : ''; }).filter(n => n);
         document.getElementById('teams-pending-list').innerText = pendingNames.length > 0 ? pendingNames.join(' | ') : "✅ Nenhuma (Todos já agiram)";
     }
 
@@ -801,10 +954,18 @@
         return { text: "💚 Saudável", class: "status-saudavel" };
     }
 
+    function getRankInfo(xp) {
+        if (xp < 20) return { name: "Recruta", level: 1, emoji: "🔰", color: "#81c784" }; 
+        if (xp < 40) return { name: "Soldado", level: xp < 30 ? 2 : 3, emoji: "🪖", color: "#64b5f6" }; 
+        if (xp < 60) return { name: "Cabo", level: xp < 50 ? 4 : 5, emoji: "🎖️", color: "#ba68c8" }; 
+        if (xp < 80) return { name: "Sargento", level: xp < 70 ? 6 : 7, emoji: "👮", color: "#ffb74d" }; 
+        if (xp < 95) return { name: "Tenente", level: xp < 90 ? 8 : 9, emoji: "🦅", color: "#e0e0e0" }; 
+        return { name: "Capitão", level: 10, emoji: "⭐️", color: "#ffd700" }; 
+    }
+
     function renderGameTeams() {
         const container = document.getElementById('game-teams-container');
         container.innerHTML = '';
-
         const teamsToRender = gameState.teams.filter(t => gameState.currentTurnTeams.includes(t.id));
 
         if (teamsToRender.length === 0) {
@@ -813,42 +974,26 @@
         }
 
         teamsToRender.forEach(team => {
-            const teamIndex = gameState.teams.findIndex(t => t.id === team.id);
-            const teamColor = TEAM_COLORS[teamIndex % TEAM_COLORS.length];
-
-            let teamHTML = `
-                <div class="team-card" style="border-color: ${teamColor};">
-                    <div class="team-card-header">
-                        <span style="color: ${teamColor};">🛡️ ${team.name}</span>
-                    </div>
-                    <div class="team-card-body">
-            `;
+            const teamColor = TEAM_COLORS[gameState.teams.findIndex(t => t.id === team.id) % TEAM_COLORS.length];
+            let teamHTML = `<div class="team-card" style="border-color: ${teamColor};"><div class="team-card-header"><span style="color: ${teamColor};">🛡️ ${team.name}</span></div><div class="team-card-body">`;
 
             team.members.forEach(member => {
                 const status = getStatusInfo(member.currentHp);
                 const attrs = member.attrs || { for: 10, agi: 10, vig: 10, int: 10, per: 10, prs: 10 };
-                const xp = member.xp || 0;
-                const rank = getRankInfo(xp);
+                const rank = getRankInfo(member.xp || 0);
 
                 teamHTML += `
                     <div class="character-row">
                         <div style="display: flex; flex-direction: column; flex: 1; min-width: 250px;">
                             <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
-                                <strong style="font-size: 1.1em; ${member.currentHp <= 0 ? 'text-decoration: line-through; color: #888;' : ''}">👤 ${member.name}</strong>
-                                <span class="rank-badge" style="color: ${rank.color}; border-color: ${rank.color};">
-                                    ${rank.emoji} ${rank.name} (Nv. ${rank.level})
-                                </span>
+                                <strong style="font-size: 1.2em; ${member.currentHp <= 0 ? 'text-decoration: line-through; color: #888;' : ''}">👤 ${member.name}</strong>
+                                <span class="rank-badge" style="color: ${rank.color}; border-color: ${rank.color};">${rank.emoji} ${rank.name} (Nv. ${rank.level})</span>
                             </div>
                             <div class="attr-badges">
-                                <span>FOR <b>${attrs.for}</b></span>
-                                <span>AGI <b>${attrs.agi}</b></span>
-                                <span>VIG <b>${attrs.vig}</b></span>
-                                <span>INT <b>${attrs.int}</b></span>
-                                <span>PER <b>${attrs.per}</b></span>
-                                <span>PRS <b>${attrs.prs}</b></span>
+                                <span>FOR <b>${attrs.for}</b></span><span>AGI <b>${attrs.agi}</b></span><span>VIG <b>${attrs.vig}</b></span>
+                                <span>INT <b>${attrs.int}</b></span><span>PER <b>${attrs.per}</b></span><span>PRS <b>${attrs.prs}</b></span>
                             </div>
                         </div>
-                        
                         <div class="controls-group">
                             <div class="hp-controls">
                                 <span class="status-badge ${status.class}">${status.text}</span>
@@ -857,168 +1002,175 @@
                                 <span style="color: #aaa; font-size: 0.9em; width: 20px;">HP</span>
                                 <button class="btn-small" onclick="adjustHp('${team.id}', '${member.id}', 1)">+</button>
                             </div>
-                            
                             <div class="xp-controls">
                                 <span style="color: #aaa; font-size: 0.85em; margin-right: 5px;">Experiência:</span>
                                 <button class="btn-small" style="background: #17a2b8;" onclick="adjustXp('${team.id}', '${member.id}', -1)">-</button>
-                                <input type="number" value="${xp}" onchange="setXp('${team.id}', '${member.id}', this.value)" min="0" max="100">
+                                <input type="number" value="${member.xp||0}" onchange="setXp('${team.id}', '${member.id}', this.value)" min="0" max="100">
                                 <span style="color: #aaa; font-size: 0.9em; width: 20px;">XP</span>
                                 <button class="btn-small" style="background: #17a2b8;" onclick="adjustXp('${team.id}', '${member.id}', 1)">+</button>
                             </div>
                         </div>
-                    </div>
-                `;
+                    </div>`;
             });
-
-            teamHTML += `</div></div>`;
-            container.innerHTML += teamHTML;
+            container.innerHTML += teamHTML + `</div></div>`;
         });
     }
 
-    function adjustHp(teamId, memberId, amount) {
-        const team = gameState.teams.find(t => t.id === teamId);
-        const member = team.members.find(m => m.id === memberId);
-        setHp(teamId, memberId, member.currentHp + amount);
+    function adjustHp(tId, mId, amt) { setHp(tId, mId, gameState.teams.find(t=>t.id===tId).members.find(m=>m.id===mId).currentHp + amt); }
+    function setHp(tId, mId, val) { 
+        let n = parseInt(val); if(isNaN(n)) n = 0;
+        gameState.teams.find(t=>t.id===tId).members.find(m=>m.id===mId).currentHp = Math.max(0, Math.min(100, n)); renderGameTeams(); 
+    }
+    function adjustXp(tId, mId, amt) { setXp(tId, mId, (gameState.teams.find(t=>t.id===tId).members.find(m=>m.id===mId).xp || 0) + amt); }
+    function setXp(tId, mId, val) { 
+        let n = parseInt(val); if(isNaN(n)) n = 0;
+        gameState.teams.find(t=>t.id===tId).members.find(m=>m.id===mId).xp = Math.max(0, Math.min(100, n)); renderGameTeams(); 
     }
 
-    function setHp(teamId, memberId, value) {
-        const team = gameState.teams.find(t => t.id === teamId);
-        const member = team.members.find(m => m.id === memberId);
-        let newHp = parseInt(value);
-        if (isNaN(newHp)) newHp = 0;
-        member.currentHp = Math.max(0, Math.min(100, newHp));
-        renderGameTeams(); 
-    }
-
-    function adjustXp(teamId, memberId, amount) {
-        const team = gameState.teams.find(t => t.id === teamId);
-        const member = team.members.find(m => m.id === memberId);
-        let currentXp = member.xp || 0;
-        setXp(teamId, memberId, currentXp + amount);
-    }
-
-    function setXp(teamId, memberId, value) {
-        const team = gameState.teams.find(t => t.id === teamId);
-        const member = team.members.find(m => m.id === memberId);
-        let newXp = parseInt(value);
-        if (isNaN(newXp)) newXp = 0;
-        member.xp = Math.max(0, Math.min(100, newXp));
-        renderGameTeams(); 
-    }
-
-    function advanceTime(minutesToAdd) {
-        let [hours, minutes] = gameState.time.split(':').map(Number);
-        minutes += minutesToAdd;
-        hours += Math.floor(minutes / 60);
-        minutes = minutes % 60;
-        hours = hours % 24;
-        
-        gameState.time = `${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}`;
-        
+    function advanceTime(minutes) {
+        let [h, m] = gameState.time.split(':').map(Number);
+        m += minutes; h += Math.floor(m / 60); m = m % 60; h = h % 24;
+        gameState.time = `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
         if(Math.random() < 0.15) {
-            const climas = ["Limpo", "Nublado", "Garoa", "Chuva forte", "Tempestade", "Nevoeiro"];
-            let idx = climas.indexOf(gameState.weather);
-            if(idx !== -1) {
-                idx = idx + (Math.random() > 0.5 ? 1 : -1);
-                if(idx < 0) idx = 0;
-                if(idx >= climas.length) idx = climas.length - 1;
-                gameState.weather = climas[idx];
-            }
+            const cls = ["Limpo", "Nublado", "Garoa", "Chuva forte", "Tempestade", "Nevoeiro"];
+            let idx = cls.indexOf(gameState.weather);
+            if(idx !== -1) { idx += (Math.random() > 0.5 ? 1 : -1); gameState.weather = cls[Math.max(0, Math.min(cls.length-1, idx))]; }
         }
         updateBackground(gameState.time);
     }
 
-    // Modal Fase 1: Selecionar Times
     function openTurnModal() {
         const modal = document.getElementById('modal-turn');
-        const checkboxesContainer = document.getElementById('modal-team-checkboxes');
-        
-        checkboxesContainer.innerHTML = '';
+        const container = document.getElementById('modal-team-checkboxes');
+        container.innerHTML = '';
 
         if (gameState.pendingTeamIds.length === 0 && gameState.teams.length > 0) {
             alert("Todas as equipes já agiram. A rodada avançará!");
-            gameState.round++;
-            gameState.pendingTeamIds = gameState.teams.map(t => t.id); 
-            updateGameHeader();
+            gameState.round++; gameState.pendingTeamIds = gameState.teams.map(t => t.id); updateGameHeader();
         }
 
         gameState.teams.forEach(team => {
             const hasActed = !gameState.pendingTeamIds.includes(team.id);
             const colorStyle = hasActed ? "color: #888;" : "color: #fff;";
             const tag = hasActed ? `<span style="color: #dc3545; font-size: 0.85em; margin-left: 10px;">(Já agiu nesta rodada)</span>` : "";
-
-            checkboxesContainer.innerHTML += `
-                <label style="${colorStyle}">
-                    <input type="checkbox" class="team-turn-check" value="${team.id}">
-                    🛡️ ${team.name} ${tag}
-                </label>
-            `;
+            container.innerHTML += `<label style="${colorStyle}"><input type="checkbox" class="team-turn-check" value="${team.id}">🛡️ ${team.name} ${tag}</label>`;
         });
-
         modal.style.display = 'flex';
     }
 
     function closeTurnModal() { document.getElementById('modal-turn').style.display = 'none'; }
-
-    // Modal Fase 2: Registrar História
     function proceedToLogEntry() {
-        const checkboxes = document.querySelectorAll('.team-turn-check:checked');
-        if (checkboxes.length === 0) return alert("Selecione pelo menos uma equipe para colocar na tela!");
-
-        tempSelectedTeams = [];
-        checkboxes.forEach(cb => tempSelectedTeams.push(cb.value));
-
-        closeTurnModal();
-        
-        // Limpa o textarea para a nova entrada
-        document.getElementById('turn-log-text').value = '';
-        document.getElementById('modal-log-entry').style.display = 'flex';
+        const cbs = document.querySelectorAll('.team-turn-check:checked');
+        if (cbs.length === 0) return alert("Selecione pelo menos uma equipe!");
+        tempSelectedTeams = Array.from(cbs).map(cb => cb.value);
+        closeTurnModal(); document.getElementById('turn-log-text').value = ''; document.getElementById('modal-log-entry').style.display = 'flex';
     }
 
     function submitTurnLog(skip) {
-        const textElement = document.getElementById('turn-log-text');
-        const logText = textElement.value.trim();
-
-        if (!skip && logText === "") {
-            return alert("Erro: O registro não pode estar em branco. Digite o que aconteceu ou clique em 'Pular'.");
-        }
-
+        const logText = document.getElementById('turn-log-text').value.trim();
+        if (!skip && logText === "") return alert("Erro: O registro não pode estar em branco.");
         if (!skip) {
-            // Pegar os nomes das equipes selecionadas
-            const teamNames = tempSelectedTeams.map(id => {
-                const t = gameState.teams.find(team => team.id === id);
-                return t ? t.name : '';
-            }).join(', ');
-
-            // Criar data/hora real formatada
-            const realDateStr = new Date().toLocaleString('pt-BR');
-
-            // Salvar no array (antes de avançar o tempo do jogo)
+            const teamNames = tempSelectedTeams.map(id => gameState.teams.find(t => t.id === id)?.name).join(', ');
             if(!gameState.logs) gameState.logs = [];
-            gameState.logs.push({
-                realDate: realDateStr,
-                gameTime: gameState.time,
-                teamsInvolved: teamNames,
-                description: logText
-            });
+            gameState.logs.push({ realDate: new Date().toLocaleString('pt-BR'), gameTime: gameState.time, teamsInvolved: teamNames, description: logText });
         }
-
-        // Fecha modal
         document.getElementById('modal-log-entry').style.display = 'none';
-
-        // Efetiva a troca de turno visualmente e avança o tempo
         gameState.currentTurnTeams = [...tempSelectedTeams];
-        
-        tempSelectedTeams.forEach(tId => {
-            gameState.pendingTeamIds = gameState.pendingTeamIds.filter(id => id !== tId);
-        });
-
-        tempSelectedTeams = [];
-        advanceTime(10);
-        updateGameHeader();
-        renderGameTeams();
+        tempSelectedTeams.forEach(tId => { gameState.pendingTeamIds = gameState.pendingTeamIds.filter(id => id !== tId); });
+        tempSelectedTeams = []; advanceTime(10); updateGameHeader(); renderGameTeams();
     }
-</script>
 
+    function openLogViewerModal() {
+        const c = document.getElementById('logs-container'); c.innerHTML = '';
+        if (!gameState.logs || gameState.logs.length === 0) c.innerHTML = `<div class="empty-state">Nenhum registro encontrado.</div>`;
+        else [...gameState.logs].reverse().forEach(log => {
+            c.innerHTML += `<div class="log-entry"><div class="log-meta">📅 ${log.realDate} | 🕒 Jogo: ${log.gameTime} | 🛡️ Equipes: ${log.teamsInvolved}</div><div class="log-text">${log.description}</div></div>`;
+        });
+        document.getElementById('modal-view-logs').style.display = 'flex';
+    }
+    function closeLogViewerModal() { document.getElementById('modal-view-logs').style.display = 'none'; }
+    function clearLogs() { if(confirm("Limpar todo o histórico?")) { gameState.logs = []; openLogViewerModal(); } }
+    function downloadLogs() {
+        if (!gameState.logs || gameState.logs.length === 0) return alert("Não há registros.");
+        let txt = "DIÁRIO DE SESSÃO - RPG POLICIAL\n===============================\n\n";
+        gameState.logs.forEach(log => { txt += `Data: ${log.realDate}\nHorário no Jogo: ${log.gameTime}\nEquipes Envolvidas: ${log.teamsInvolved}\nAcontecimento: \n${log.description}\n-------------------------------\n\n`; });
+        const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([txt], { type: "text/plain;charset=utf-8" }));
+        a.download = `Sessao_RPG_${new Date().toLocaleDateString('pt-BR').replace(/\//g, '-')}.txt`;
+        document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    }
+
+    function importGame() {
+        const dataStr = document.getElementById('import-data').value.trim();
+        if (!dataStr) return alert("Cole o código do jogo salvo antes de carregar.");
+        try {
+            const parsed = JSON.parse(dataStr);
+            if (parsed.teams && typeof parsed.round === 'number') {
+                gameState = parsed;
+                if (!gameState.currentTurnTeams) gameState.currentTurnTeams = gameState.teams.map(t => t.id);
+                if (!gameState.logs) gameState.logs = []; 
+                if (!gameState.mapData) gameState.mapData = { bgImage: "", gridColor: "preto", tokenOpacity: "visivel" };
+                if (!gameState.mapData.tokenOpacity) gameState.mapData.tokenOpacity = "visivel";
+
+                updateBackground(gameState.time);
+                document.getElementById('screen-setup').style.display = 'none';
+                document.getElementById('screen-game').style.display = 'block';
+                updateGameHeader(); renderGameTeams(); initTacticalGrid();
+            } else alert("Código inválido.");
+        } catch (e) { alert("Erro ao ler o código."); }
+    }
+    function openExportModal() { document.getElementById('export-textarea').value = JSON.stringify(gameState); document.getElementById('modal-export').style.display = 'flex'; }
+    function closeExportModal() { document.getElementById('modal-export').style.display = 'none'; }
+    function copyExport() { document.getElementById('export-textarea').select(); document.execCommand('copy'); alert("Código copiado! Dica: Se o código estiver muito grande, limpe os mapas ou o histórico do GM antes de salvar!"); }
+
+    function pauseGame() {
+        const container = document.getElementById('teams-container'); container.innerHTML = '';
+        gameState.teams.forEach(team => {
+            const teamDiv = document.createElement('div'); teamDiv.className = 'team-setup'; teamDiv.id = team.id;
+            teamDiv.innerHTML = `
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <span style="font-size: 1.2em;">🛡️</span><input type="text" placeholder="Nome" class="team-name" value="${team.name}" style="width: 70%; font-weight: bold; font-size: 1.1em;">
+                    <button class="btn-small" style="background: #dc3545;" onclick="removeElement('${team.id}')">Remover equipe</button>
+                </div>
+                <div class="members-container" id="members_${team.id}"></div>
+                <button class="btn-small" style="margin-top: 10px; background: #28a745;" onclick="addMember('${team.id}')">👤 + Adicionar personagem</button>
+            `;
+            container.appendChild(teamDiv);
+            team.members.forEach(member => {
+                const md = document.createElement('div'); md.className = 'member-setup'; md.id = member.id;
+                md.innerHTML = generateMemberHTML(member.id, member.name, member.xp||0, member.attrs || {for:10,agi:10,vig:10,int:10,per:10,prs:10});
+                document.getElementById(`members_${team.id}`).appendChild(md);
+            });
+        });
+        if (gameState.teams.length === 0) addTeam();
+        document.getElementById('setup-time').value = gameState.time;
+        let selOpt = document.querySelector(`#setup-weather option[value="${gameState.weather.replace(/[^a-zA-Z\s]/g, '').trim()}"]`); if(selOpt) selOpt.selected = true;
+        document.getElementById('screen-game').style.display = 'none'; document.getElementById('screen-setup').style.display = 'block'; document.getElementById('btn-start').innerText = "💾 SALVAR ALTERAÇÕES E RETOMAR JOGO ▶️";
+    }
+
+    function openTransferModal(memberId) {
+        memberToTransfer = memberId;
+        const currTeam = document.getElementById(memberId).closest('.team-setup').id;
+        const select = document.getElementById('transfer-team-select'); select.innerHTML = '';
+        let count = 0;
+        document.querySelectorAll('.team-setup').forEach(t => {
+            if (t.id !== currTeam) { select.innerHTML += `<option value="${t.id}">${t.querySelector('.team-name').value || 'Equipe'}</option>`; count++; }
+        });
+        if (count === 0) return alert("Crie pelo menos mais uma equipe.");
+        document.getElementById('modal-transfer').style.display = 'flex';
+    }
+    function closeTransferModal() { document.getElementById('modal-transfer').style.display = 'none'; memberToTransfer = null; }
+    function confirmTransfer() {
+        const target = document.getElementById('transfer-team-select').value;
+        if (!target || !memberToTransfer) return;
+        const tc = document.getElementById(`members_${target}`);
+        if (tc.querySelectorAll('.member-setup').length >= MAX_MEMBERS) return alert(`Limite da equipe destino.`);
+        tc.appendChild(document.getElementById(memberToTransfer)); closeTransferModal();
+    }
+
+    window.onload = () => { 
+        updateBackground(document.getElementById('setup-time').value); addTeam(); initTacticalGrid(); 
+    };
+
+</script>
 </body>
 </html>
